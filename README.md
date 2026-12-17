@@ -21,29 +21,6 @@ A single-player web game built with React, Vite, Tailwind CSS, Node.js, and Expr
 - **Frontend**: React, Vite, JavaScript, Tailwind CSS, Web Crypto API
 - **Backend**: Node.js, Express, Node.js `crypto`, CORS
 
-## Project Structure
-
-```text
-Custom-Rock-Paper-Scissors/
-├── client/                 # React + Vite + Tailwind CSS frontend
-│   ├── src/
-│   │   ├── components/     # MoveCard, ResultPanel, FairnessCard, SettingsModal
-│   │   ├── utils/          # api.js, hmac.js, moveNames.js
-│   │   ├── App.jsx
-│   │   ├── main.jsx
-│   │   └── index.css
-│   ├── index.html
-│   ├── vite.config.js
-│   └── package.json
-├── server/                 # Node.js + Express backend
-│   ├── index.js            # API routes + production static serving
-│   ├── gameRules.js        # Dynamic circular rules & move validation
-│   ├── hmacFairness.js     # Secure random move, nonce, and HMAC-SHA256
-│   └── package.json
-├── package.json            # Root build & start scripts for Render
-├── render.yaml             # Render deployment blueprint
-└── .gitignore
-```
 
 ## Installation
 
@@ -84,14 +61,3 @@ npm start
 
 Then open `http://localhost:3001`.
 
-## Deployment on Render
-
-This repository is ready for **Render** out of the box (including `render.yaml`).
-
-1. Go to [Render](https://render.com) and click **New +** -> **Web Service** (or **Blueprint** to use `render.yaml`).
-2. Connect the GitHub repository `Rifat-Bin-Alam/Custom-Rock-Paper-Scissors`.
-3. Use these settings:
-   - **Runtime**: `Node`
-   - **Build Command**: `npm run build`
-   - **Start Command**: `npm start`
-4. Click **Create Web Service**. Render will install both `server` and `client` dependencies, build the React frontend into `client/dist`, and run Express on Render's assigned `PORT` serving both the API and the frontend.
